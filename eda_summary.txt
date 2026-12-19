@@ -1,0 +1,110 @@
+============================================================
+1. DATASET STRUCTURE
+============================================================
+Rows: 1000   Columns: 6
+
+Columns and data types:
+title            str
+price_gbp    float64
+rating         int64
+in_stock        bool
+url              str
+category         str
+dtype: object
+
+Missing values per column:
+title        0
+price_gbp    0
+rating       0
+in_stock     0
+url          0
+category     0
+dtype: int64
+
+Duplicate rows: 0
+Duplicate titles: 1
+
+Summary statistics (numbers):
+       price_gbp   rating
+count    1000.00  1000.00
+mean       35.07     2.92
+std        14.45     1.43
+min        10.00     1.00
+25%        22.11     2.00
+50%        35.98     3.00
+75%        47.46     4.00
+max        59.99     5.00
+
+============================================================
+2. QUESTIONS AND FINDINGS
+============================================================
+
+Q1. How are book prices distributed?
+   Min 10.00 | Median 35.98 | Mean 35.07 | Max 59.99 (GBP)
+
+Q2. How are star ratings distributed?
+rating
+1    226
+2    196
+3    203
+4    179
+5    196
+Name: count, dtype: int64
+
+Q3. Which categories have the most books?
+   Number of categories: 50
+category
+Default           152
+Nonfiction        110
+Sequential Art     75
+Add a comment      67
+Fiction            65
+Young Adult        54
+Fantasy            48
+Romance            35
+Mystery            32
+Food and Drink     30
+Name: count, dtype: int64
+
+Q4. Which categories have the highest average price? (categories with 10+ books)
+                 mean  count
+category                    
+Travel          39.79     11
+Fantasy         39.59     48
+History         37.29     18
+Womens Fiction  36.79     17
+Classics        36.55     19
+Fiction         36.07     65
+Poetry          35.97     19
+Horror          35.95     17
+Add a comment   35.80     67
+Music           35.64     13
+
+Q5. Hypothesis: higher-rated books are more expensive.
+   H0: there is no relationship between price and rating.
+   Average price per rating:
+rating
+1    34.56
+2    34.81
+3    34.69
+4    36.09
+5    35.37
+Name: price_gbp, dtype: float64
+   Pearson correlation:  0.028
+   Spearman correlation: 0.029
+   -> Correlation is very weak: price and rating are practically unrelated (H0 is kept).
+
+Q6. How many books are in stock?
+in_stock
+True    1000
+Name: count, dtype: int64
+
+============================================================
+3. OUTLIERS AND DATA ISSUES
+============================================================
+Price outliers (IQR method, outside -15.92 - 85.48): 0
+
+Data issues check:
+   Missing values: 0
+   Prices <= 0: 0
+   Ratings outside 1-5: 0
